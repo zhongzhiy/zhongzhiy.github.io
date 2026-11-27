@@ -16,6 +16,7 @@ direction: ltr
 nav:
   home: /
   articles: /archives/
+  stream: /stream/
   category: /categories/
   tag: /tags/
   search: /search/

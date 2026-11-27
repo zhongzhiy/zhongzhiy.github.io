@@ -1,0 +1,211 @@
+#stream
+  .stream-header
+    margin-bottom: 1.5rem
+
+  .stream-filter
+    display: flex
+    flex-wrap: wrap
+    gap: 0.75rem
+    font-size: 0.9rem
+
+  .stream-filter-btn
+    padding: 0.15rem 0.5rem
+    border: 1px solid transparent
+    border-radius: 3px
+    background: transparent
+    color: $color-meta
+    font-family: inherit
+    font-size: inherit
+    cursor: pointer
+    transition: color 0.15s ease, border-color 0.15s ease
+
+    &:hover
+      color: $color-text
+
+    &.is-active
+      border-color: rgba($color-border, 0.35)
+      background: $color-background-code
+      color: $color-accent-1
+      font-weight: 700
+
+  .stream-count
+    font-family: $font-family-mono
+    font-size: 0.8em
+    opacity: 0.75
+
+  .stream-empty
+    color: $color-meta
+
+  .stream-year-group
+    margin-bottom: 2rem
+
+  .stream-year
+    margin-top: 1.5rem
+    margin-bottom: 1rem
+    color: $color-accent-1
+    font-family: $font-family-mono
+    font-size: 1.15rem
+
+    &:before
+      content: none
+
+  .stream-list
+    position: relative
+    margin: 0
+    padding: 0 0 0 1.25rem
+    border-left: 1px dashed rgba($color-border, 0.35)
+    list-style: none
+
+  .stream-item
+    position: relative
+    margin-bottom: 1.35rem
+    padding-bottom: 0.1rem
+
+    &:last-child
+      margin-bottom: 0
+
+    &:before
+      position: absolute
+      top: 0.55rem
+      left: -1.52rem
+      width: 8px
+      height: 8px
+      border-radius: 50%
+      content: ""
+
+  .stream-item-moment
+    padding-bottom: 1rem
+    border-bottom: 1px dotted rgba($color-border, 0.22)
+
+    &:last-child
+      padding-bottom: 0
+      border-bottom: none
+
+    &:before
+      background: $color-accent-2
+
+  .stream-item-post
+    margin-bottom: 0.85rem
+
+    &:before
+      top: 0.55rem
+      border: 2px solid $color-accent-1
+      background: $color-background
+
+  .stream-meta
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 0.5rem
+    margin-bottom: 0.25rem
+
+  .stream-date
+    color: $color-meta
+    font-family: $font-family-mono
+    font-size: 0.8rem
+    white-space: nowrap
+
+  .stream-tags
+    display: inline-flex
+    flex-wrap: wrap
+    gap: 0.35rem
+
+  .stream-tag
+    color: $color-accent-2
+    font-size: 0.8rem
+
+  .stream-body
+    color: $color-text
+
+    p
+      margin: 0.35rem 0
+      text-align: left
+
+      &:first-child
+        margin-top: 0
+
+      &:last-child
+        margin-bottom: 0
+
+    blockquote
+      margin: 0.5rem 0
+
+  .stream-images
+    display: grid
+    gap: 6px
+    margin-top: 0.65rem
+
+    &.stream-images-single
+      grid-template-columns: minmax(0, 320px)
+
+      .stream-image
+        max-height: 360px
+        width: auto
+        max-width: 100%
+        object-fit: cover
+
+    &.stream-images-two
+      grid-template-columns: repeat(2, minmax(0, 180px))
+
+      .stream-image
+        width: 100%
+        aspect-ratio: 1 / 1
+        object-fit: cover
+
+    &.stream-images-grid
+      grid-template-columns: repeat(3, minmax(0, 140px))
+
+      .stream-image
+        width: 100%
+        aspect-ratio: 1 / 1
+        object-fit: cover
+
+  .stream-image
+    display: block
+    margin: 0
+    border-radius: 4px
+    cursor: zoom-in
+    transition: opacity 0.15s ease
+
+    &:hover
+      opacity: 0.9
+
+  .stream-post-row
+    display: flex
+    flex-wrap: wrap
+    align-items: baseline
+    gap: 0.45rem
+
+  .stream-post-badge
+    color: $color-accent-1
+    font-size: 0.85rem
+
+  .stream-post-link
+    color: $color-text
+
+  .stream-post-cat
+    color: $color-meta
+    font-size: 0.8rem
+
+    &:before
+      content: "· "
+
+.stream-lightbox
+  position: fixed
+  inset: 0
+  z-index: 9999
+  display: none
+  align-items: center
+  justify-content: center
+  padding: 1.5rem
+  background: rgba(0, 0, 0, 0.78)
+  cursor: zoom-out
+
+  &.is-open
+    display: flex
+
+  img
+    max-width: 92vw
+    max-height: 92vh
+    border-radius: 4px
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35)

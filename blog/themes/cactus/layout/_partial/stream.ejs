@@ -1,0 +1,219 @@
+<%
+  function pad2(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function normalizeMomentDate(raw) {
+    if (!raw) {
+      return { sortKey: '0000-00-00 00:00:00', displayDate: '', year: '' };
+    }
+    if (raw instanceof Date && !isNaN(raw.getTime())) {
+      var y = raw.getUTCFullYear();
+      var mo = pad2(raw.getUTCMonth() + 1);
+      var d = pad2(raw.getUTCDate());
+      var h = pad2(raw.getUTCHours());
+      var mi = pad2(raw.getUTCMinutes());
+      var s = pad2(raw.getUTCSeconds());
+      var hasTime = raw.getUTCHours() !== 0 || raw.getUTCMinutes() !== 0 || raw.getUTCSeconds() !== 0;
+      return {
+        sortKey: y + '-' + mo + '-' + d + ' ' + h + ':' + mi + ':' + s,
+        displayDate: hasTime ? (y + '-' + mo + '-' + d + ' ' + h + ':' + mi) : (y + '-' + mo + '-' + d),
+        year: '' + y
+      };
+    }
+    var str = String(raw).trim();
+    var m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+    if (m) {
+      var sy = m[1];
+      var smo = pad2(parseInt(m[2], 10));
+      var sd = pad2(parseInt(m[3], 10));
+      var sh = m[4] !== undefined ? pad2(parseInt(m[4], 10)) : '00';
+      var smi = m[5] !== undefined ? pad2(parseInt(m[5], 10)) : '00';
+      var ss = m[6] !== undefined ? pad2(parseInt(m[6], 10)) : '00';
+      var sHasTime = m[4] !== undefined;
+      return {
+        sortKey: sy + '-' + smo + '-' + sd + ' ' + sh + ':' + smi + ':' + ss,
+        displayDate: sHasTime ? (sy + '-' + smo + '-' + sd + ' ' + sh + ':' + smi) : (sy + '-' + smo + '-' + sd),
+        year: sy
+      };
+    }
+    return { sortKey: str, displayDate: str, year: str.slice(0, 4) };
+  }
+
+  var streamItems = [];
+  var momentCount = 0;
+  var postCount = 0;
+
+  var rawMoments = Array.isArray(site.data && site.data.stream) ? site.data.stream : [];
+  rawMoments.forEach(function(item) {
+    if (!item || !item.content) return;
+    var dt = normalizeMomentDate(item.date);
+    momentCount += 1;
+    streamItems.push({
+      kind: 'moment',
+      sortKey: dt.sortKey,
+      displayDate: dt.displayDate,
+      year: dt.year,
+      content: item.content,
+      images: Array.isArray(item.images) ? item.images : [],
+      tags: Array.isArray(item.tags) ? item.tags : []
+    });
+  });
+
+  site.posts.each(function(post) {
+    var pDate = post.date;
+    var sortKey = date(pDate, 'YYYY-MM-DD HH:mm:ss');
+    var displayDate = date(pDate, 'YYYY-MM-DD');
+    var year = date(pDate, 'YYYY');
+    var cats = [];
+    if (post.categories && post.categories.length) {
+      post.categories.each(function(cat) {
+        cats.push(cat.name);
+      });
+    }
+    postCount += 1;
+    streamItems.push({
+      kind: 'post',
+      sortKey: sortKey,
+      displayDate: displayDate,
+      year: year,
+      title: post.title || 'Untitled',
+      path: post.path,
+      categories: cats
+    });
+  });
+
+  streamItems.sort(function(a, b) {
+    if (a.sortKey < b.sortKey) return 1;
+    if (a.sortKey > b.sortKey) return -1;
+    return 0;
+  });
+
+  var groupedByYear = [];
+  var yearMap = {};
+  streamItems.forEach(function(item) {
+    var y = item.year || 'Other';
+    if (!yearMap[y]) {
+      yearMap[y] = { year: y, items: [] };
+      groupedByYear.push(yearMap[y]);
+    }
+    yearMap[y].items.push(item);
+  });
+%>
+
+<div id="stream">
+  <div class="stream-header">
+    <div class="stream-filter" role="tablist" aria-label="Stream filter">
+      <button type="button" class="stream-filter-btn is-active" data-filter="all">全部 <span class="stream-count">(<%= streamItems.length %>)</span></button>
+      <button type="button" class="stream-filter-btn" data-filter="moment">动态 <span class="stream-count">(<%= momentCount %>)</span></button>
+      <button type="button" class="stream-filter-btn" data-filter="post">文章 <span class="stream-count">(<%= postCount %>)</span></button>
+    </div>
+  </div>
+
+  <% if (streamItems.length === 0) { %>
+    <p class="stream-empty">暂时还没有内容。</p>
+  <% } else { %>
+    <div class="stream-timeline">
+      <% groupedByYear.forEach(function(group) { %>
+        <section class="stream-year-group" data-year="<%= group.year %>">
+          <h2 class="stream-year"><%= group.year %></h2>
+          <ul class="stream-list">
+            <% group.items.forEach(function(item) { %>
+              <% if (item.kind === 'moment') { %>
+                <li class="stream-item stream-item-moment" data-kind="moment">
+                  <div class="stream-meta">
+                    <time class="stream-date"><%= item.displayDate %></time>
+                    <% if (item.tags.length) { %>
+                      <span class="stream-tags">
+                        <% item.tags.forEach(function(tag) { %>
+                          <span class="stream-tag">#<%= tag %></span>
+                        <% }) %>
+                      </span>
+                    <% } %>
+                  </div>
+                  <div class="stream-body">
+                    <%- markdown(item.content) %>
+                  </div>
+                  <% if (item.images.length) { %>
+                    <div class="stream-images stream-images-<%= item.images.length === 1 ? 'single' : (item.images.length === 2 || item.images.length === 4 ? 'two' : 'grid') %>">
+                      <% item.images.forEach(function(img) { %>
+                        <img class="stream-image" src="<%- url_for(img) %>" alt="" loading="lazy" />
+                      <% }) %>
+                    </div>
+                  <% } %>
+                </li>
+              <% } else { %>
+                <li class="stream-item stream-item-post" data-kind="post">
+                  <div class="stream-post-row">
+                    <time class="stream-date"><%= item.displayDate %></time>
+                    <span class="stream-post-badge" title="文章"><i class="fa-regular fa-file-lines"></i></span>
+                    <a class="stream-post-link" href="<%- url_for(item.path) %>"><%= item.title %></a>
+                    <% if (item.categories.length) { %>
+                      <span class="stream-post-cat"><%= item.categories.join(' / ') %></span>
+                    <% } %>
+                  </div>
+                </li>
+              <% } %>
+            <% }) %>
+          </ul>
+        </section>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div id="stream-lightbox" class="stream-lightbox" aria-hidden="true">
+  <img src="" alt="" />
+</div>
+
+<script type="text/javascript">
+(function() {
+  var root = document.getElementById('stream');
+  if (!root) return;
+
+  var buttons = root.querySelectorAll('.stream-filter-btn');
+  var groups = root.querySelectorAll('.stream-year-group');
+
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var filter = btn.getAttribute('data-filter');
+      buttons.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      groups.forEach(function(group) {
+        var items = group.querySelectorAll('.stream-item');
+        var visible = 0;
+        items.forEach(function(item) {
+          var show = filter === 'all' || item.getAttribute('data-kind') === filter;
+          item.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        group.style.display = visible > 0 ? '' : 'none';
+      });
+    });
+  });
+
+  var lightbox = document.getElementById('stream-lightbox');
+  if (!lightbox) return;
+  var lightboxImg = lightbox.querySelector('img');
+
+  root.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('stream-image')) {
+      lightboxImg.src = e.target.src;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+  }
+
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
+})();
+</script>

@@ -1,0 +1,12 @@
+# Stream 短动态数据源（支持 Markdown，按日期自动与博客文章合并倒序展示）
+# 每条格式：
+# - date: 2026-11-27 18:00   # 支持 YYYY-MM-DD 或 YYYY-MM-DD HH:mm
+#   content: |
+#     直接写内容，支持 **Markdown**、链接、引用等。
+#   tags: [日常]              # 可选
+#   images:                  # 可选，支持相对路径或图床 URL
+#     - /images/stream/example.jpg
+
+- date: 2026-11-27 18:00
+  content: |
+    博客新增了 Stream 页面，以后随手记点日常和念头，文章也会按日期自动汇入这里。

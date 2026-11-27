@@ -33,6 +33,8 @@
               <%- list_categories() %>
             </div>
           </div>
+        <% } else if (page.type === 'stream') { %>
+          <%- partial('_partial/stream') %>
         <% } else { %>
           <%- page.content %>
         <% } %>
