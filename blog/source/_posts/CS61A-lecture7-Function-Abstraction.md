@@ -1,8 +1,8 @@
 ---
 title: CS61A-lecture7-Function-Abstraction
 date: 2025-10-11 22:11:47
-categories: [note, CS61a]
-tags: cs61a
+categories: 笔记
+tags: [CS61A]
 ---
 # Function Abstractions
 eg:

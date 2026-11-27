@@ -1,9 +1,8 @@
 ---
 title: CSES Company Queries II (LCA)
 date: 2026-01-06
-categories: [算法, LCA]
-tags: [LCA]
-
+categories: 算法
+tags: [CSES, 树论]
 ---
 # company-queries2(LCA)
 ## 题意

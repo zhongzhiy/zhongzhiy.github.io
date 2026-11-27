@@ -1,8 +1,8 @@
 ---
 title: CS61A-lecture8-recursion
 date: 2025-10-15 10:26:33
-categories: [note, cs61a]
-tags: cs61a
+categories: 笔记
+tags: [CS61A]
 ---
 
 # recursion

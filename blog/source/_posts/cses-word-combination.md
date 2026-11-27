@@ -1,9 +1,8 @@
 ---
 title: CSES Word Combination(字典树,DP)
 date: 2026-01-08
-categories: [算法, 字符串]
-tags: trie
-
+categories: 算法
+tags: [CSES, 字符串, DP]
 ---
 # CSES Word Combination(字典树,DP)
 ## 题意

@@ -1,13 +1,11 @@
 ---
 title: CSES Counting Towns
 date: 2026-01-25
-categories:
-tags:
-  - DP
-  - 算法
 status:
 difficulty: 🟡 中等
 link: https://cses.fi/problemset/task/2413
+categories: 算法
+tags: [CSES, DP]
 ---
 
 # CSES Counting Towns

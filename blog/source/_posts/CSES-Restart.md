@@ -2,7 +2,7 @@
 title: CSES Restart
 date: 2026-6-20
 categories: 算法
-tags: 算法
+tags: [CSES]
 ---
 
 # 再次开始写 CSES

@@ -1,8 +1,8 @@
 ---
 title: Cs50 AI note lecture 2 - uncertainty
 date: 2025-09-29 19:02:15
-categories: [note, ai]
-tags: ai
+categories: 笔记
+tags: [CS50-AI]
 ---
 
 ## expression 

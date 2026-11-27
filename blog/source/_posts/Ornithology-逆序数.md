@@ -1,8 +1,8 @@
 ---
 title: Ornithology(逆序数)
 date: 2025-10-03 19:38:59
-categories: [算法, 逆序数]
-tags: [逆序数]
+categories: 算法
+tags: [补题, 数据结构]
 ---
 
 # 问题 H: Ornithology

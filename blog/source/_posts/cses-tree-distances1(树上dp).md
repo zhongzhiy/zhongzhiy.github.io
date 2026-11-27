@@ -1,9 +1,8 @@
 ---
 title: cses-tree-distances1(树上dp)
 date: 2026-1-6
-categories: [算法, 树上dp]
-tags: 树上dp
-
+categories: 算法
+tags: [CSES, 树论, DP]
 ---
 # tree distances1
 ## 题意

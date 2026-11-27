@@ -1,9 +1,8 @@
 ---
 title: CSES - Subtree Queries (重链剖分+线段树)
 date: 2026-01-06
-categories: [算法, 重链剖分]
-tags: [重链剖分]
-
+categories: 算法
+tags: [CSES, 树论, 线段树]
 ---
 # CSES - Subtree Queries (重链剖分+线段树)
 ## 题意

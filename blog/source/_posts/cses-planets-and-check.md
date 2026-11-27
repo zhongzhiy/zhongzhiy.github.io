@@ -1,9 +1,8 @@
 ---
 title: Planets and check(tarjan)
 date: 2026-01-12
-categories: [算法, tarjan]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 图论]
 ---
 
 # cses Planets and check(tarjan)

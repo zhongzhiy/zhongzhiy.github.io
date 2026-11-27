@@ -1,8 +1,8 @@
 ---
 title: Prime Game(spf, 贡献法)
 date: 2025-10-06 21:24:56
-categories: [算法, spf]
-tags: 贡献法
+categories: 算法
+tags: [补题, 数论]
 ---
 
 #  问题 J: Prime Game

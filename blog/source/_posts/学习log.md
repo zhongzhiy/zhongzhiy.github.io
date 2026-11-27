@@ -1,8 +1,8 @@
 ---
 title: 学习log
 date: 2025-09-23 22:07:21
-categories: cs
-tags: log
+categories: 笔记
+tags: [学习记录]
 ---
 
 ## 计算机网络:

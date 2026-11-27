@@ -1,8 +1,8 @@
 ---
 title: CS61A-lecture15-Mutation
 date: 2025-11-04 17:58:21
-categories: [note, cs61a]
-tags: [cs61a]
+categories: 笔记
+tags: [CS61A]
 ---
 
 # Mytability

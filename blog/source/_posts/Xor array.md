@@ -1,9 +1,8 @@
 ---
 title: Xor Array(xor构造）
 date: 2025-12-12
-categories: [算法，xor]
-tags : xor
-
+categories: 算法
+tags: [补题, 构造]
 ---
 # [xor array](https://codeforces.com/contest/2175/problem/B)
 ## 题意

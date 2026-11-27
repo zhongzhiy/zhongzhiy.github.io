@@ -1,7 +1,8 @@
 ---
 title: to sleep
 date: 2025-08-14 00:33:01
-tags:
+categories: 随笔
+tags: [生活]
 ---
 
 # 早睡!

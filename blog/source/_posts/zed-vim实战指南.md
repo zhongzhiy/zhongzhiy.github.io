@@ -1,8 +1,8 @@
 ---
 title: Zed-Vim实战指南
 date: 2026-11-27
-categories: Vim
-tags: vim
+categories: 折腾
+tags: [Vim, Zed]
 ---
 
 过去我写过{% post_link vim基础操作指南 %}, 那时候我主要使用 `neovim` 写算法题, 熟悉那些基础操作就足够了, 但是最近我在写项目, 基础操作远远不够高效, 于是我检索了在 zed 中常用的 vim 操作, 写下这篇指南.

@@ -1,8 +1,8 @@
 ---
 title: CS61A-lecture13-data-abstraction
 date: 2025-10-31 20:54:43
-categories: [note, cs61a]
-tags: [cs61a]
+categories: 笔记
+tags: [CS61A]
 ---
 
 # Data Abstraction

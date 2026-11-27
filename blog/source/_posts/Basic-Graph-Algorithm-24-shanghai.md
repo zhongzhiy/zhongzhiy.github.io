@@ -1,8 +1,8 @@
 ---
 title: Basic Graph Algorithm 24_shanghai
 date: 2025-11-06 16:44:54
-categories: [补题, dfs]
-tags: [dfs]
+categories: 算法
+tags: [补题, 图论]
 ---
 # Basic Graph Algorithm
 [2024年上海站区域赛B题](https://qoj.ac/contest/1913/problem/9038)

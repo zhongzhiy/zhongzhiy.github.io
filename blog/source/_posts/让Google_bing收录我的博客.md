@@ -1,9 +1,8 @@
 ---
 title: 让 Google/Bing 收录我的博客
 date: 2026/7/4
-categories: 博客
-tags: 博客
-
+categories: 折腾
+tags: [博客]
 ---
 
 

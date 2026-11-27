@@ -1,8 +1,8 @@
 ---
 title: gitpro 阅读笔记
 date: 2025-09-25 20:43:41
-categories: [note, git]
-tags: git
+categories: 笔记
+tags: [Git]
 ---
 # Gitpro
 

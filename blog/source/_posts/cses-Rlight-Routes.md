@@ -1,9 +1,8 @@
 ---
 title: CSES - Rlight Routes(K Shortest Paths)
 date: 2026-01-01
-categories: [算法, k短路]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 图论]
 ---
 # CSES - Rlight Routes
 ## 题意

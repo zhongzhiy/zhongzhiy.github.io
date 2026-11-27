@@ -1,9 +1,8 @@
 ---
 title: CSES Hamiltonian Flights(状态压缩DP)
 date: 2026-01-14
-categories: [算法, 状压DP]
-tags: CSES
-
+categories: 算法
+tags: [CSES, DP]
 ---
  
 # CSES Hamiltonian Flights(状态压缩DP)

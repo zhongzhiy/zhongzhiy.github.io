@@ -1,9 +1,8 @@
 ---
 title: CSES - Next Prime
 date: 2026-01-21
-categories: [算法, 数论]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 数论]
 ---
 
 

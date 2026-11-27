@@ -1,9 +1,8 @@
 ---
 title: 解决gemini-cli不能登录
 date: 2025-12-24
-categories: [小问题]
-tags: [gemini-cli]
-
+categories: 折腾
+tags: [排障, AI]
 ---
 
 # 解决gemini-cli不能登录的问题

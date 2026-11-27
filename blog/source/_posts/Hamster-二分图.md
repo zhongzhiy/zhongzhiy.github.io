@@ -1,8 +1,8 @@
 ---
 title: Hamster(二分图)
 date: 2025-10-03 22:10:39
-categories: [算法, 二分图]
-tags: 奇偶
+categories: 算法
+tags: [补题, 图论]
 ---
 
 # 问题 F: Hamster

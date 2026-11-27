@@ -1,8 +1,8 @@
 ---
 title: Call of Accepted
 date: 2025-09-28 09:38:57
-categories: [算法, 栈]
-tags: [中缀表达式]
+categories: 算法
+tags: [补题, 数据结构]
 ---
 
 ## 问题 B: Call of Accepted

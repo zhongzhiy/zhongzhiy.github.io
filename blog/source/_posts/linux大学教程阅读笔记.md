@@ -1,8 +1,8 @@
 ---
 title: linux大学教程阅读笔记
 date: 2025-12-09 21:50:00
-categories: [note, linux]
-tags: linux
+categories: 笔记
+tags: [Linux]
 ---
 
 ## 论点

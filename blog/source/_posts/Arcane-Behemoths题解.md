@@ -1,8 +1,8 @@
 ---
 title: Arcane Behemoths题解
 date: 2025-09-15 13:50:44
-categories: [算法, 数学]
-tags: [组合数学]
+categories: 算法
+tags: [补题, 数学]
 ---
 
 网络赛第二场D题，[Arcane Behemoths](https://qoj.ac/contest/2524/problem/14317)

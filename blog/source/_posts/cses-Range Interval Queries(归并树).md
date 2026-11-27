@@ -1,9 +1,8 @@
 ---
 title: CSES Range Interval Queries(可持久化线段树/归并树)
 date: 2026-01-16
-categories: [算法, 归并树]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 线段树]
 ---
 # CSES Range Interval Queries
 ## 题意

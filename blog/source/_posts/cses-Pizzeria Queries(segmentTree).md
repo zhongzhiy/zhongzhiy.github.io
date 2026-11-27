@@ -1,9 +1,8 @@
 ---
 title: CSES - Pizzeria Queries(segmentTree)
 date: 2026-01-15
-categories: [算法, 线段树]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 线段树]
 ---
 # CSES - Pizzeria Queries(segmentTree)
 ## 题意

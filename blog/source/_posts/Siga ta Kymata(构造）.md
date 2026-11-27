@@ -1,8 +1,8 @@
 ---
 title: Siga ta Kymata(构造）
 date: 2025-11-26
-categories: [算法, 构造]
-tags: [构造, 补题]
+categories: 算法
+tags: [补题, 构造]
 ---
 # 题目： [B. Siga ta Kymata](https://codeforces.com/contest/2163/problem/B)
 

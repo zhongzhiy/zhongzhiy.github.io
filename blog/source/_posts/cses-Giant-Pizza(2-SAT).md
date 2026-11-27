@@ -1,9 +1,8 @@
 ---
 title: CSES Giant Pizza(2-SAT)
 date: 2026-01-14
-categories: [算法, 2-SAT]
-tags: 2-SAT
-
+categories: 算法
+tags: [CSES, 图论]
 ---
 # CSES Giant Pizza(2-SAT)
 ## 题意

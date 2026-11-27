@@ -1,9 +1,8 @@
 ---
 title: CSES Distinct Value Queries (可持久化线段树)
 date: 2026-01-18
-categories: [算法, 可持久化线段树]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 线段树]
 ---
 # CSES Distinct Value Queries (可持久化线段树)
 ## 题意

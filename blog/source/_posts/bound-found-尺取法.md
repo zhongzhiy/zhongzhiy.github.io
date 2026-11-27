@@ -1,8 +1,8 @@
 ---
 title: bound found(尺取法)
 date: 2025-09-23 22:03:43
-categories: [算法, 尺取法]
-tags: [滑动窗口]
+categories: 算法
+tags: [双指针]
 ---
 
 [题干](https://vjudge.net/problem/POJ-2566#author=0)

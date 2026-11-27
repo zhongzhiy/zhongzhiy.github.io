@@ -1,8 +1,8 @@
 ---
 title: 树形DP求树的直径
 date: 2026-01-07
-categories: [算法, 树的直径]
-tags: 树的直径
+categories: 算法
+tags: [树论, DP]
 ---
 
 

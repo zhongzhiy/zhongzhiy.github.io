@@ -1,8 +1,8 @@
 ---
 title: CS61A lecture 5 enviroments
 date: 2025-10-05 18:03:53
-categories: [note, cs61a]
-tags: cs61a
+categories: 笔记
+tags: [CS61A]
 ---
 # environment
 调用一个用户函数:

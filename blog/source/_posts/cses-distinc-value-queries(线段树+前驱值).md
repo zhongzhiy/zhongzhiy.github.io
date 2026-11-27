@@ -1,9 +1,8 @@
 ---
 title: CSES Distinct Value Queries (线段树+前驱值)
 date: 2026-01-19
-categories: [算法, 线段树]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 线段树]
 ---
 
 # CSES Distinct Value Queries (线段树+前驱值)

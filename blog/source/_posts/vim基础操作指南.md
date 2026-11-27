@@ -1,9 +1,8 @@
 ---
 title: Vim基础操作指南
 date: 2025-12-22
-categories: [tools,Vim]
+categories: 折腾
 tags: [Vim]
-
 ---
 # Vim基础操作指南
 

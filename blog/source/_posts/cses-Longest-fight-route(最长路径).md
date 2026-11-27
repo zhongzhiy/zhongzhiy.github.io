@@ -1,9 +1,8 @@
 ---
 title: CSES - Longest Fight Route (最长路径)
 date: 2026-01-11
-categories: [算法, 最长路径]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 图论, DP]
 ---
 
 # CSES - Longest Fight Route (最长路径)

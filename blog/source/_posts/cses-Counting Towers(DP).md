@@ -1,9 +1,8 @@
 ---
 title: CSES - Counting Towers (DP)
 date: 2026-01-16
-categories: [算法, DP]
-tags: CSES
-
+categories: 算法
+tags: [CSES, DP]
 ---
 
 # Counting Towers (DP)

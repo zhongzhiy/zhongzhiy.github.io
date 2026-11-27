@@ -1,9 +1,8 @@
 ---
 title: CSES Investigation (Dijkstra + DP)
 date: 2026-01-12
-categories: [算法, 图论]
-tags: [Dijkstra, DP]
-
+categories: 算法
+tags: [CSES, 图论, DP]
 ---
 # CSES Investigation (Dijkstra + DP)
 ## 题意

@@ -1,9 +1,8 @@
 ---
 title: CSES - List Removals (Segment Tree + Binary Search)
 date: 2026-01-15
-categories: [算法, segment tree]
-tags: CSES
-
+categories: 算法
+tags: [CSES, 线段树]
 ---
 # List Removals (Segment Tree + Binary Search)
 ## 题意

@@ -1,8 +1,8 @@
 ---
 title: csapp note
 date: 2025-09-27 22:14:29
-categories: [note, csapp]
-tags: csapp
+categories: 笔记
+tags: [CSAPP]
 ---
 
 ## chatpter 2 信息的表示和处理
