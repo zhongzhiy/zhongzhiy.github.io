@@ -1,7 +1,7 @@
 ---
 title: Basic Graph Algorithm 24_shanghai
 date: 2025-11-06 16:44:54
-categories:[补题, dfs]
+categories: [补题, dfs]
 tags: [dfs]
 ---
 # Basic Graph Algorithm

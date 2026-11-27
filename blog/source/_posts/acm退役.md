@@ -1,8 +1,7 @@
-
 ---
 title: acm退役
 date: 2026-11-08 
-catigories: 随笔
+categories: 随笔
 tags: [日记 ,daily] 
 
 ---
