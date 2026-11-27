@@ -1,9 +1,9 @@
 
 ---
 title: acm退役
+date: 2026-11-08 
 catigories: 随笔
 tags: [日记 ,daily] 
-date: 2026-11-08 Sunday
 
 ---
 
@@ -15,4 +15,3 @@ date: 2026-11-08 Sunday
 {% asset_img "Image_1794129166998_341.jpg" %}
 {% asset_img "Image_1794138646999_869.jpg" %}
 {% asset_img "MVIMG_20261108_164507.jpg" %}
-
