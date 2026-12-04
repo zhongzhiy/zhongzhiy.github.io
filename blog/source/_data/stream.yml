@@ -21,3 +21,8 @@
   content: |
     这两天用 ai 逆向了 supermeno, 想用 rust 重写一个现代版本, 结果两天, 花了两个账号额度做出来一坨... 看来用 agent 写软件并没有那么容易
   tags : [ai]
+
+- date: 2026-12-04 21:36
+  content: |
+    >"Never commit to memory what can be easily looked up in books"  - Albert Einstein
+  tags: [daily]
