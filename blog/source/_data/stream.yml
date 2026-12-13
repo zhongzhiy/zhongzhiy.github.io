@@ -37,3 +37,8 @@
     纯文本能做到这种程度, 不过这个项目代码量还挺大的, 几乎还原了 emacs
     org mode, 不论有没有用的代码和功能都用 `lua` 重写了
   tags: [org]
+
+- date: 2026-12-14 02:38
+  content: |
+    昨天让 gemini 写了一个仿 deepseek 的恶搞项目, 还专门搞了一个域名 [deeqseek](https://deeqseek.cv) :)
+  tags: [program, project]

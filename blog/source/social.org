@@ -3,6 +3,7 @@
 #+DESCRIPTION: I am 20% vim + 40% nvim + 40% zed(vim mode) lover
 #+LINK: https://zhongzhiy.github.io
 #+FOLLOW: https://org-social.org/social.org
+#+GROUP: Org Mode https://relay.org-social.org
 
 * Posts
 
