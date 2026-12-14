@@ -1,6 +1,7 @@
 ---
 title: 18-接入配置模块
 date: 2026-12-12
+categories: [笔记, project]
 tags: [GO]
 ---
 
@@ -69,7 +70,7 @@ func initConfig() {
 
 ## 远程控制中心
 
-### 用 `viper` 接入 `tecd`
+### 用 `viper` 接入 `etcd`
 
 ```go
 // 需要导入远程包
