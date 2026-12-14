@@ -1,8 +1,8 @@
 ---
 title: 18-接入配置模块
 date: 2026-12-12
-categories: [笔记, project]
-tags: [GO]
+categories: [笔记]
+tags: [GO, project]
 ---
 
 # 第四次作业: 缓存实现
