@@ -1,0 +1,17 @@
+{{- $excerpt := "" -}}
+{{- if isset .Params "description" -}}
+  {{- $excerpt = .Description -}}
+{{- else -}}
+  {{- $raw := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if eq $raw "" -}}
+    {{- $raw = .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- end -}}
+  {{- if ne $raw "" -}}
+    {{- $excerpt = $raw | truncate 120 -}}
+  {{- end -}}
+{{- end -}}
+{{- with $excerpt -}}
+<div class="description">
+	{{ . }}
+</div>
+{{- end -}}
