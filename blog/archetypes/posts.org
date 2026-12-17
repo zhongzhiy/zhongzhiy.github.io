@@ -1,0 +1,6 @@
+#+TITLE: {{ replace .File.ContentBaseName "-" " " | title }}
+#+DATE: {{ .Date }}
+#+DRAFT: true
+#+CATEGORIES[]: 笔记
+#+TAGS[]: org
+

@@ -1,0 +1,192 @@
+{{ define "main" }}
+{{- $items := slice -}}
+{{- $momentCount := 0 -}}
+{{- $postCount := 0 -}}
+
+{{- with hugo.Data.stream -}}
+  {{- range . -}}
+    {{- if and .content .date -}}
+      {{- $raw := printf "%v" .date | strings.TrimSpace -}}
+      {{- $sortKey := $raw -}}
+      {{- $displayDate := $raw -}}
+      {{- $year := "Other" -}}
+      {{- if ge (len $raw) 4 -}}
+        {{- $year = substr $raw 0 4 -}}
+      {{- end -}}
+      {{- if findRE `^\d{4}-\d{2}-\d{2}$` $raw -}}
+        {{- $sortKey = printf "%s 00:00:00" $raw -}}
+        {{- $displayDate = $raw -}}
+      {{- else if findRE `^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$` $raw -}}
+        {{- $clean := replace $raw "T" " " -}}
+        {{- $sortKey = printf "%s:00" $clean -}}
+        {{- $displayDate = $clean -}}
+      {{- else if findRE `^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}` $raw -}}
+        {{- $clean := substr (replace $raw "T" " ") 0 19 -}}
+        {{- $sortKey = $clean -}}
+        {{- $displayDate = substr $clean 0 16 -}}
+      {{- end -}}
+      {{- $momentCount = add $momentCount 1 -}}
+      {{- $items = $items | append (dict
+        "kind" "moment"
+        "sortKey" $sortKey
+        "displayDate" $displayDate
+        "year" $year
+        "content" .content
+        "tags" (.tags | default (slice))
+        "images" (.images | default (slice))
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range (where site.RegularPages "Section" "posts") -}}
+  {{- $postCount = add $postCount 1 -}}
+  {{- $items = $items | append (dict
+    "kind" "post"
+    "sortKey" (.Date.Format "2006-01-02 15:04:05")
+    "displayDate" (.Date.Format "2006-01-02")
+    "year" (.Date.Format "2006")
+    "title" (.Title | default "Untitled")
+    "permalink" .RelPermalink
+    "categories" (.Params.categories | default (slice))
+  ) -}}
+{{- end -}}
+
+{{- $sorted := sort $items "sortKey" "desc" -}}
+{{- $years := slice -}}
+{{- range $sorted -}}
+  {{- if not (in $years .year) -}}
+    {{- $years = $years | append .year -}}
+  {{- end -}}
+{{- end -}}
+
+<main>
+  <article>
+    <div class="title">
+      <h1 class="title">{{ .Title }}</h1>
+    </div>
+
+    <div id="stream">
+      <div class="stream-header">
+        <div class="stream-filter" role="tablist" aria-label="Stream filter">
+          <button type="button" class="stream-filter-btn is-active" data-filter="all">全部 <span class="stream-count">({{ len $sorted }})</span></button>
+          <button type="button" class="stream-filter-btn" data-filter="moment">动态 <span class="stream-count">({{ $momentCount }})</span></button>
+          <button type="button" class="stream-filter-btn" data-filter="post">文章 <span class="stream-count">({{ $postCount }})</span></button>
+        </div>
+      </div>
+
+      {{ if eq (len $sorted) 0 }}
+        <p class="stream-empty">暂时还没有内容。</p>
+      {{ else }}
+        <div class="stream-timeline">
+          {{ range $y := $years }}
+            <section class="stream-year-group" data-year="{{ $y }}">
+              <h2 class="stream-year">{{ $y }}</h2>
+              <ul class="stream-list">
+                {{ range where $sorted "year" $y }}
+                  {{ if eq .kind "moment" }}
+                    <li class="stream-item stream-item-moment" data-kind="moment">
+                      <div class="stream-meta">
+                        <time class="stream-date">{{ .displayDate }}</time>
+                        {{ if gt (len .tags) 0 }}
+                          <span class="stream-tags">
+                            {{ range .tags }}
+                              <span class="stream-tag">#{{ . }}</span>
+                            {{ end }}
+                          </span>
+                        {{ end }}
+                      </div>
+                      <div class="stream-body">
+                        {{ .content | $.RenderString }}
+                      </div>
+                      {{ $imgCount := len .images }}
+                      {{ if gt $imgCount 0 }}
+                        {{ $layoutClass := "grid" }}
+                        {{ if eq $imgCount 1 }}{{ $layoutClass = "single" }}
+                        {{ else if or (eq $imgCount 2) (eq $imgCount 4) }}{{ $layoutClass = "two" }}
+                        {{ end }}
+                        <div class="stream-images stream-images-{{ $layoutClass }}">
+                          {{ range .images }}
+                            <img class="stream-image" src="{{ . | relURL }}" alt="" loading="lazy" />
+                          {{ end }}
+                        </div>
+                      {{ end }}
+                    </li>
+                  {{ else }}
+                    <li class="stream-item stream-item-post" data-kind="post">
+                      <div class="stream-post-row">
+                        <time class="stream-date">{{ .displayDate }}</time>
+                        <span class="stream-post-badge" title="文章">[文章]</span>
+                        <a class="stream-post-link" href="{{ .permalink }}">{{ .title }}</a>
+                        {{ if gt (len .categories) 0 }}
+                          <span class="stream-post-cat">{{ delimit .categories " / " }}</span>
+                        {{ end }}
+                      </div>
+                    </li>
+                  {{ end }}
+                {{ end }}
+              </ul>
+            </section>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+  </article>
+</main>
+
+<div id="stream-lightbox" class="stream-lightbox" aria-hidden="true">
+  <img src="" alt="" />
+</div>
+
+<script>
+(function() {
+  var root = document.getElementById('stream');
+  if (!root) return;
+
+  var buttons = root.querySelectorAll('.stream-filter-btn');
+  var groups = root.querySelectorAll('.stream-year-group');
+
+  buttons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var filter = btn.getAttribute('data-filter');
+      buttons.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      groups.forEach(function(group) {
+        var items = group.querySelectorAll('.stream-item');
+        var visible = 0;
+        items.forEach(function(item) {
+          var show = filter === 'all' || item.getAttribute('data-kind') === filter;
+          item.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        group.style.display = visible > 0 ? '' : 'none';
+      });
+    });
+  });
+
+  var lightbox = document.getElementById('stream-lightbox');
+  if (!lightbox) return;
+  var lightboxImg = lightbox.querySelector('img');
+
+  root.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('stream-image')) {
+      lightboxImg.src = e.target.src;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+  }
+
+  lightbox.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+      closeLightbox();
+    }
+  });
+})();
+</script>
+{{ end }}

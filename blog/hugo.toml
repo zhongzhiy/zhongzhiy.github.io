@@ -1,0 +1,87 @@
+baseURL = "https://zhongzhiy.github.io/"
+locale = "zh-cn"
+title = "ZhongZhiy's blog!"
+theme = "archie"
+hasCJKLanguage = true
+disablePathToLower = true
+
+[pagination]
+  pagerSize = 10
+
+[permalinks]
+  [permalinks.page]
+    posts = "/:year/:month/:day/:slugorcontentbasename/"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[security]
+  allowContent = ["! ^text/html$"]
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    codeFences = true
+    guessSyntax = true
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
+
+[params]
+  mode = "toggle"
+  useCDN = false
+  subtitle = "Stay Hungry, Stay Foolish"
+  description = "Stay Hungry, Stay Foolish"
+  mainSections = ["posts"]
+  customcss = ["css/custom.css"]
+  mathjax = true
+
+  [[params.social]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/ZhongZhiy"
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Posts"
+  url = "/posts/"
+  weight = 2
+
+[[menu.main]]
+  name = "Stream"
+  url = "/stream/"
+  weight = 3
+
+[[menu.main]]
+  name = "Categories"
+  url = "/categories/"
+  weight = 4
+
+[[menu.main]]
+  name = "Tags"
+  url = "/tags/"
+  weight = 5
+
+[[menu.main]]
+  name = "Search"
+  url = "/search/"
+  weight = 6
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 7

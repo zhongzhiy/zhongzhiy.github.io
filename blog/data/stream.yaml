@@ -1,0 +1,51 @@
+# Stream 短动态数据源（支持 Markdown，按日期自动与博客文章合并倒序展示）
+# 每条格式：
+# - date: 2026-11-27 18:00   # 支持 YYYY-MM-DD 或 YYYY-MM-DD HH:mm
+#   content: |
+#     直接写内容，支持 **Markdown**、链接、引用等。
+#   tags: [日常]              # 可选
+#   images:                  # 可选，支持相对路径或图床 URL
+#     - /images/stream/example.jpg
+
+- date: 2026-11-27 18:00
+  content: |
+    今天 ai 帮我增添的 stream 页面
+
+- date: 2026-11-28 00:21
+  content: |
+    555, 校园似乎被封了, 正在 ai 逆向闪动校园, 看看还有没有救 : (
+  tags : [daily, school]
+
+
+- date: 2026-11-30 00:33
+  content: |
+    这两天用 ai 逆向了 supermeno, 想用 rust 重写一个现代版本, 结果两天, 花了两个账号额度做出来一坨... 看来用 agent 写软件并没有那么容易
+  tags : [ai]
+
+- date: 2026-12-04 21:36
+  content: |
+    >"Never commit to memory what can be easily looked up in books"  - Albert Einstein
+  tags: [daily]
+
+- date: 2026-12-12 01:18
+  content: |
+    > 37% 法则 :: 在只有一次选择机会的情况下, 前 37% 只评估不选择, 在后 63% 选择遇到的第一个比前 37% 都好的, 那么有 37%
+    > 的概率取到全局最优的那一个
+
+- date: 2026-12-12 01:24
+  content: |
+    这两天学习使用 org.nvim 近乎完全体的 org mode 真是太优雅了,
+    纯文本能做到这种程度, 不过这个项目代码量还挺大的, 几乎还原了 emacs
+    org mode, 不论有没有用的代码和功能都用 `lua` 重写了
+  tags: [org]
+
+- date: 2026-12-14 02:38
+  content: |
+    昨天让 gemini 写了一个仿 deepseek 的恶搞项目, 还专门搞了一个域名 [deeqseek](https://deeqseek.cv) :)
+  tags: [program, project]
+
+- date: 2026-12-14 02:41
+  content: |
+    我的纯键盘工作流, zed vim mode, nvim 的 org 笔记, org-roam 卡片, 越来越成熟了, 现在感觉最大的阻碍是我用打字使用
+    中文了, 如果我对英文足够熟练, 用英文写笔记, 写文章那就太完美了 :(
+  tags: [thought]

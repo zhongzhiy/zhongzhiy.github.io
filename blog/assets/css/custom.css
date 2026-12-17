@@ -1,0 +1,215 @@
+@import url("https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css");
+
+body,
+p,
+.stream-body,
+.search-result-snippet {
+  font-family: "LXGW WenKai Screen", "Fira Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+code,
+pre,
+kbd,
+.meta,
+time,
+.stream-date,
+.stream-post-cat {
+  font-family: "Roboto Mono", "IBM Plex Mono", "Courier New", monospace;
+}
+
+article img,
+.body img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Stream page */
+#stream {
+  margin-block-start: 1rem;
+}
+
+.stream-header {
+  margin-block-end: 1.5rem;
+}
+
+.stream-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stream-filter-btn {
+  appearance: none;
+  border: 1px solid var(--color-border, #663399);
+  border-radius: var(--border-radius, 5px);
+  background: transparent;
+  color: var(--color-text, #232333);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.stream-filter-btn:hover,
+.stream-filter-btn.is-active {
+  background-color: var(--color-primary, #dc143c);
+  border-color: var(--color-primary, #dc143c);
+  color: #ffffff;
+}
+
+.stream-year-group {
+  margin-block-end: 2rem;
+}
+
+.stream-year {
+  margin-block: 1.5rem 0.75rem;
+}
+
+ul.stream-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+ul.stream-list li {
+  text-indent: 0;
+}
+
+ul.stream-list > li::before {
+  content: none;
+}
+
+.stream-item-moment {
+  border: 1px solid var(--color-border, #663399);
+  border-radius: var(--border-radius, 5px);
+  background-color: var(--color-background-pre, #ececec);
+  padding: 0.9rem 1rem;
+}
+
+.stream-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-end: 0.45rem;
+}
+
+.stream-date {
+  color: var(--color-text-muted, #737373);
+  font-size: 0.85rem;
+}
+
+.stream-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stream-tag {
+  font-size: 0.8rem;
+  color: var(--color-primary, #dc143c);
+}
+
+.stream-body > :first-child {
+  margin-block-start: 0;
+}
+
+.stream-body > :last-child {
+  margin-block-end: 0;
+}
+
+.stream-images {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+}
+
+.stream-images-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stream-images-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stream-images-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stream-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.stream-post-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-block: 0.2rem;
+}
+
+.stream-post-badge {
+  color: var(--color-primary, #dc143c);
+  font-size: 0.85rem;
+}
+
+.stream-post-cat {
+  color: var(--color-text-muted, #737373);
+  font-size: 0.85rem;
+}
+
+.stream-lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  padding: 1.5rem;
+  cursor: zoom-out;
+}
+
+.stream-lightbox.is-open {
+  display: flex;
+}
+
+.stream-lightbox img {
+  max-width: 92vw;
+  max-height: 90vh;
+  border: none;
+}
+
+/* Dark theme overrides for Stream */
+html[data-theme="dark"] .stream-filter-btn {
+  border-color: var(--color-border-dark, #0066ff);
+  color: var(--color-text-dark, #ffffff);
+}
+
+html[data-theme="dark"] .stream-filter-btn:hover,
+html[data-theme="dark"] .stream-filter-btn.is-active {
+  background-color: var(--color-primary-dark, #50fa7b);
+  border-color: var(--color-primary-dark, #50fa7b);
+  color: #000000;
+}
+
+html[data-theme="dark"] .stream-item-moment {
+  background-color: var(--color-background-pre-dark, #272822);
+  border-color: var(--color-border-dark, #0066ff);
+}
+
+html[data-theme="dark"] .stream-date,
+html[data-theme="dark"] .stream-post-cat {
+  color: var(--color-text-muted-dark, #dddddd);
+}
+
+html[data-theme="dark"] .stream-tag,
+html[data-theme="dark"] .stream-post-badge {
+  color: var(--color-primary-dark, #50fa7b);
+}
