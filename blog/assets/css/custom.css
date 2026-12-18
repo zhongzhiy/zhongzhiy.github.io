@@ -23,6 +23,16 @@ article img,
   height: auto;
 }
 
+mjx-container {
+  text-indent: 0;
+}
+
+mjx-container[jax="CHTML"][display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1em 0;
+}
+
 /* Stream page */
 #stream {
   margin-block-start: 1rem;
