@@ -1,0 +1,143 @@
+#+TITLE: 使用 Chezmoi 备份本机
+#+DATE: 2026-12-19T17:55:49+08:00
+#+DRAFT: false
+#+CATEGORIES[]: 折腾
+#+TAGS[]: chezmoi dotfiles
+
+:PROPERTIES:
+:ID:       4b7dfbce-90b7-4096-89f7-c06977b97789
+:END:
+
+
+使用 chezmoi 管理本机的 dotfiles, 方便在不同的机器上同步配置文件。
+
+使用 age 作为加密软件, key 放在 =~/.config/chezmoi/key.txt=
+
+* 生成 age 密钥对 
+#+BEGIN_SRC sh
+mkdir -p ~/.config/chezmoi && chmod 700 ~/.config/chezmoi
+age-keygen -o ~/.config/chezmoi/key.txt
+chmod 600 ~/.config/chezmoi/key.txt
+
+# 查看你的公钥（age1...），下一步会用到
+age-keygen -y ~/.config/chezmoi/key.tx
+#+END_SRC
+
+把生成的 =key.txt= 放入 Bitwarden
+
+* 配置 chezmoi 
+在 =~/.config/chezmoi/chezmoi.toml= 写入配置 
+#+BEGIN_SRC toml
+encryption = "age"
+
+[age]
+    identity = "~/.config/chezmoi/key.txt"
+    recipient = "<你的 age1 公钥>"
+
+[git]
+    autoCommit = false
+    autoPush = false
+#+END_SRC
+* 初始化本地 chezmoi 源仓库并关联远程
+#+BEGIN_SRC sh 
+chezmoi init
+chezmoi cd   # 进入 ~/.local/share/chezmoi
+git branch -M main
+git remote add origin https://github.com/zhongzhiy/dotfiles.git
+#+END_SRC
+
+** 再在 =~/.local/share/chezmoi/= 写入三个文件 
+- =.gitignore= 防止私钥和备份文件误提交
+  #+BEGIN_SRC sh 
+    key.txt
+    *.bak
+    *.bak.*
+    *.swp
+    *.swo
+    .DS_Store
+  #+END_SRC
+- =.chezmoiignore= 让文档和清单只留在 Git 仓库, 不污染 =$HOME=
+- =.chezmoi.toml.tmpl= 和本地 =chezmoi.toml= 配置一样
+
+* 添加文件
+#+BEGIN_SRC sh
+# 1. Shell / Git / Mise
+chezmoi add ~/.bashrc ~/.bash_profile ~/.XCompose \
+  ~/.config/starship.toml ~/.config/git/config ~/.config/mise/config.toml
+
+# 2. Neovim（跳过 remote_clipboard.lua.bak.*）
+chezmoi add ~/.config/nvim/init.lua ~/.config/nvim/lazy-lock.json \
+  ~/.config/nvim/lazyvim.json ~/.config/nvim/org-cli.lua \
+  ~/.config/nvim/stylua.toml ~/.config/nvim/.neoconf.json ~/.config/nvim/.gitignore \
+  ~/.config/nvim/after/ftplugin/org.lua \
+  ~/.config/nvim/plugin/after/transparency.lua \
+  ~/.config/nvim/lua/config/autocmds.lua ~/.config/nvim/lua/config/keymaps.lua \
+  ~/.config/nvim/lua/config/lazy.lua ~/.config/nvim/lua/config/options.lua \
+  ~/.config/nvim/lua/config/remote_clipboard.lua \
+  ~/.config/nvim/lua/plugins/*.lua
+
+# 3. 终端 / tmux / Zed / btop
+chezmoi add ~/.config/kitty/kitty.conf ~/.config/alacritty/alacritty.toml \
+  ~/.config/foot/foot.ini ~/.config/ghostty/config ~/.config/tmux/tmux.conf \
+  ~/.config/zed/settings.json ~/.config/zed/keymap.json \
+  ~/.config/zed/tasks.json ~/.config/zed/snippets/hledger.json \
+  ~/.config/btop/btop.conf
+
+# 4. Hyprland（Omarchy 4.0 的 .lua + 有效 .conf，跳过旧 .conf 和 .bak）
+chezmoi add ~/.config/hypr/hyprland.lua ~/.config/hypr/bindings.lua \
+  ~/.config/hypr/input.lua ~/.config/hypr/looknfeel.lua \
+  ~/.config/hypr/monitors.lua ~/.config/hypr/autostart.lua \
+  ~/.config/hypr/.luarc.json ~/.config/hypr/hypridle.conf \
+  ~/.config/hypr/hyprlock.conf ~/.config/hypr/hyprsunset.conf \
+  ~/.config/hypr/xdph.conf
+
+# 5. Omarchy 自定义（跳过 .bak/.sample/dictation.lock 以及带独立 .git 的 themes/plugins）
+chezmoi add ~/.config/omarchy/shell.json ~/.config/omarchy/shell.toml \
+  ~/.config/omarchy/extensions/omarchy-menu.jsonc ~/.config/omarchy/extensions/menu.sh \
+  ~/.config/omarchy/hooks/theme-set.d/10-owe-sync \
+  ~/.config/omarchy/hooks/post-update.d/setup-agent.hook \
+  ~/.config/omarchy/defaults/agent ~/.config/omarchy/defaults/dictation \
+  ~/.config/omarchy/branding/*.txt
+
+# 6. 输入法 / XDG / rclone 过滤规则（跳过 fcitx5/conf/cached_layouts）
+chezmoi add ~/.config/fcitx5/config ~/.config/fcitx5/profile \
+  ~/.config/fcitx5/conf/*.conf \
+  ~/.config/mimeapps.list ~/.config/xdg-terminals.list ~/.config/rclone/exclude.txt
+
+# 7. ~/.local/bin 自定义脚本与软链（跳过 adb / anki-cli / mitmproxy 二进制）
+chezmoi add ~/.local/bin/ws-sync ~/.local/bin/omarchy-capture-text-rapidocr \
+  ~/.local/bin/kindle-mount-sync.sh ~/.local/bin/orgmode-capture \
+  ~/.local/bin/orgmode-cli ~/.local/bin/orgmode-lsp \
+  ~/.local/bin/playwright-cli ~/.local/bin/org
+
+# 8. 自定义 .desktop 与 systemd --user 单元（跳过 .wants/ 目录）
+chezmoi add ~/.local/share/applications/org-protocol.desktop \
+  ~/.local/share/applications/windows-vm.desktop \
+  ~/.config/systemd/user/aria2.service \
+  ~/.config/systemd/user/laptop-display-sync.service \
+  ~/.config/systemd/user/rclone-backup.service \
+  ~/.config/systemd/user/rclone-backup.timer \
+  ~/.config/systemd/user/workspace-git-sync.service \
+  ~/.config/systemd/user/workspace-git-sync.timer \
+  ~/.config/systemd/user/omarchy-powerprofiles-set.service
+#+END_SRC
+* 用 age 加密
+#+BEGIN_SRC sh
+chezmoi add --encrypt ~/.ssh/config
+chezmoi add --encrypt ~/.config/rclone/rclone.conf
+#+END_SRC
+* 备份软件清单
+#+BEGIN_SRC sh
+mkdir -p ~/.local/share/chezmoi/pkglist
+pacman -Qqen > ~/.local/share/chezmoi/pkglist/pacman-official.txt
+pacman -Qqem > ~/.local/share/chezmoi/pkglist/pacman-aur.txt
+
+#+END_SRC
+* 推送
+#+BEGIN_SRC sh
+chezmoi cd
+git add -A
+git status
+git commit -m "chore: initialize Omarchy 4.0 dotfiles with chezmoi and age"
+git push --force -u origin main
+#+END_SRC
