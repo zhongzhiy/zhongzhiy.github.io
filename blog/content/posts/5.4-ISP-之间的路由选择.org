@@ -1,0 +1,18 @@
+#+TITLE: 5.4 ISP 之间的路由选择
+#+DATE: 2026-12-26T22:08:19+08:00
+#+DRAFT: false
+#+CATEGORIES[]: 笔记
+#+TAGS[]: netword routing note
+
+
+* 层次路由
+** 一个平面解决路由问题: 太大, 难以实现
+** 层次路由: 划分为一个个自治区, 
+*** 优点:
+- 解决规模问题
+- 解决管理问题
+** BGP border gateway protocol
+- ebgp: ISP 之间的路由协议
+- ibgp: ISP 内部的路由协议
+- 基于距离矢量算法, 并且还可以告知具体路径
+*** BGP 会话: 两个 BGP 路由通过 TCP 建立连接, 交换路由信息
