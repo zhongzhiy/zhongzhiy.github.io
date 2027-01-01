@@ -1,0 +1,23 @@
+#+TITLE: 单元测试笔记
+#+DATE: 2027-01-01T20:13:27+08:00
+#+DRAFT: false
+#+CATEGORIES[]: 笔记
+#+TAGS[]: org golang gomock
+
+* 单元测试
+** =testCases=
+内容:
+| 区块       | 对应字段                             | 作用                                               |
+|------------+--------------------------------------+----------------------------------------------------|
+| 1.用例名   | =name string=                          | 给 =t.Run= 用, 说明场景                              |
+| 2.依赖准备 | =mock func(ctrl *gomock.Control)(...)= | 单元测试造依赖;集成测试用 =befor=                    |
+| 3.输入参数 | =art=, =domain.Article=                  | 喂给被测试函数的参数                               |
+| 4.期望输出 | =wantId int64=, =wantErr error=          | 被测试函数返回几个就用几个值, 用 =assert.Equal= 比对 |
+
+** 测试部分
+1. 用 =for= 循环给每个子测试一个独立的 =t.Run=
+2. 创建 =gomock= 总管家, 并且提前 =defer ctrl.Finish()= 让它在每个子测试结束时自动检查所有 =EXPECT= 是否都被调
+3. 取出假依赖 =author, reader := tc.mock(ctrl)=
+4. 把假依赖注入得到测试对象 =svc := service.NewArticleService(author, reader)=
+5. 调用被测方法 =id, err := svc.CreateArticle(tc.art)=
+6. 用 =assert.Equal= 比对返回值 =id= 和 =err= 是否符合预期 =tc.wantId= 和 =tc.wantErr=
