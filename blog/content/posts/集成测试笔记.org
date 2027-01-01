@@ -1,0 +1,97 @@
+#+TITLE: 集成测试笔记
+#+DATE: 2027-01-01T20:12:17+08:00
+#+DRAFT: false
+#+CATEGORIES[]: 笔记
+#+TAGS[]: org golang
+
+
+* 集成测试的 5 步
+** 准备测试专用的依赖装配 =(startup/)=
+  不要直接套用 =main.go=, 而是在 =integrate/startup= 下写测试装配:
+  - =db.go=: 直连本地测试MySQL并 ~AutoMigrate~ 建表
+  - =article.go=: 把 =DAO -> Repo -> Service -> Handler= 串起来
+** 用 =testify/suite= 管理生命周期
+看 =article_test.go=:
+#+begin_src go
+type ArticleTestSuite struct {
+    suite.Suite
+    server *gin.Engine // 共享 Gin 引擎
+    db     *gorm.DB    // 共享 DB 连接，用来造数据和验库
+}
+#+end_src
+
+核心钩子有 3 个：
+1. =SetupSuite()=:整个 =Suite= 启动前只跑一次——连数据库、注册路由、挂载测试中间件。
+   - 关键技巧：不用真的去走登录拿 =JWT=,而是挂一个假中间件直接塞登录态 =(article_test.go)=:
+           #+begin_src go
+           server.Use(func(ctx *gin.Context) {
+               ctx.Set("claims", &ijwt.UserClaims{Uid: 123})
+           })
+           #+end_src
+	这样能专注测文章业务，不被鉴权流程拖累。
+2. =TearDownTest()=:每个 =TestXxx= 方法跑完执行一次，清空表。
+3. 入口函数 =(article_test.go)=：go test 只认 =TestXxx(t *testing.T)=, 必须通过 =suite.Run(t, &ArticleTestSuite{})= 启动套件。
+
+** 表驱动设计用例（before → 请求 → 断言 → after）
+看 =article_test.go=，每个用例都固定由 6 个字段组成：
+| 字段     | 作用                   | 例子                              |
+|----------+------------------------+-----------------------------------|
+| =name=     | 场景名                 | "修改别人的帖子"                  |
+| =before=   | 忘真实 =DB= 预置前置数据 | 先插一条 =AuthorId: 789= 的帖子     |
+| =art=      | 改造 =HTTP= 请求体       | ~Article{Id: 3, Title: "试图篡改"}~ |
+| =wantCode= | 期望的 =HTTP= 状态码     | ~http.StatusOK~                     |
+| =wantRes=  | 期望的 =JSON= 响应       |                                   |
+| =after=    | 直接查 =DB= 校验落库结果 |                                   |
+
+核心原则(双向校验)：集成测试绝不能只断言 =HTTP= 返回值，必须同时在 =after= 里查数据库验证“该落库的落对了，不该改的没被改”。
+
+** 用 =httptest= 内存发请求（不占端口）
+看 =article_test.go= ：
+
+#+begin_src go
+req, err := http.NewRequest(http.MethodPost, "/articles/edit", bytes.NewBuffer(reqBody))
+req.Header.Set("Content-Type", "application/json")
+
+resp := httptest.NewRecorder()
+s.server.ServeHTTP(resp, req)
+#+end_src
+
+不需要 ~server.Run(":8080")~ ，直接调 ~s.server.ServeHTTP(resp, req)~ 就能在内存里走完 Gin 全流程：速度快、无端口冲突、CI 里随便并发。
+** 做好每个用例的数据隔离
+每个 ~t.Run~ 结束时清理数据 =(article_test.go)= ：
+#+begin_src go
+defer s.db.Exec("TRUNCATE TABLE articles")
+#+end_src
+为什么用 =TRUNCATE= 而不是 =DELETE= ？ =TRUNCATE= 会把自增主键重置回 =1= ，所以新建第一条帖子时能稳定断言 ~Id == 1~.
+为什么 =TearDownTest= 之外还要在 =t.Run= 里 =defer= ？ 因为 =TearDownTest= 只在 =TestEdit()= 整个函数结束后跑一次，不会在每个子测试之间跑；不加 =defer= 会导致前一个子测试的数据污染后一个。
+* 注意事项
+** require vs assert 分工
+- require.NoError(t, err)：失败立刻终止当前子测试。用在前置准备或强依赖步骤（如 before 插库、json.Marshal、查库 First(&art)、解包响应 JSON）。
+- assert.Equal(t, ...)：失败会记录错误但继续往下跑，方便一次看全所有不匹配的字段。用在业务结果比对。
+** 动态字段（Ctime / Utime）怎么断言？
+时间戳每次运行都不同，不能写死。标准写法是先验范围，再清零，最后整体比对 =(article_test.go)= :
+
+#+begin_src go
+assert.True(t, art.Ctime > 0)
+assert.True(t, art.Utime > 0)
+art.Ctime = 0
+art.Utime = 0
+assert.Equal(t, dao.Article{Id: 1, Title: "我的标题", ...}, art)
+#+end_src
+修改场景下更是能精准验证: =Ctime= 必须不变，=Utime= 必须大于旧值 =(article_test.go)=.
+** 请求/响应结构体单独在测试文件里定义
+=article_test.go= 自己定义了 =Article= 和 =Result[T]=,没有直接引用 =web= 包里的 =struct=. 这样如果哪天重构不小心改了接口的 =JSON=  字段名（破坏了前后端契约），测试会立刻报警。
+** 集成测试 vs 单元测试怎么分工？
+集成测试 :: 测正常主流程 + 关键业务分支（新建、修改、发布、撤回、越权、参数非法）。
+单元测试(mock) :: 测真实环境极难制造的故障（MySQL 突然超时、网络抖动重试 3 次、Redis 挂了走降级）。
+
+* 实操记录
+** 集成测试入口
+所有测试统一在:
+#+begin_src go
+func TestArticle(t *testing.T) {
+	suite.Run(t, &ArticleTestSuite{})
+}
+#+end_src
+
+
